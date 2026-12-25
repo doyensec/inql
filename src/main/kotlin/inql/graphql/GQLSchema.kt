@@ -118,13 +118,14 @@ class GQLSchema {
         val config = Config.getInstance()
         val depth = maxDepth ?: config.codegenDepth()
         val pad = config.codegenPad()
-        val cacheKey = "${operation.name}:$depth:$pad"
+        val comments = config.codegenComments()
+        val cacheKey = "${operation.name}:$depth:$pad:$comments"
         if (!skipCache && queriesSdlCache.containsKey(cacheKey)) {
             return queriesSdlCache[cacheKey]!!
         }
 
         // Generate text
-        val sdl = GQLQueryPrinter(operation, type, depth, pad).printSDL()
+        val sdl = GQLQueryPrinter(operation, type, depth, pad, comments).printSDL()
         if (!skipCache) {
             queriesSdlCache[cacheKey] = sdl
         }
