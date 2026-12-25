@@ -30,6 +30,7 @@ class Config private constructor() {
     val defaults = mapOf<String, Any>(
         "codegen.depth" to 2,
         "codegen.pad" to 4,
+            "codegen.comments" to true,
         "integrations.browser.internal" to true,
         "integrations.browser.external.command" to "",
         "integrations.graphiql" to true,
@@ -218,6 +219,10 @@ class Config private constructor() {
     /** Matches the Settings UI (global preference, not per-project overrides). */
     fun codegenPad(): Int {
         return getInt("codegen.pad", Scope.EFFECTIVE_GLOBAL) ?: (defaults["codegen.pad"] as Int)
+    }
+
+    fun codegenComments(): Boolean {
+        return getBoolean("codegen.comments", Scope.EFFECTIVE_GLOBAL) ?: (defaults["codegen.comments"] as Boolean)
     }
 
     fun historyDisplayDepth(): Int {

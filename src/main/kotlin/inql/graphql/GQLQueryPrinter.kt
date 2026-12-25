@@ -4,7 +4,7 @@ import graphql.language.*
 import graphql.schema.*
 
 /** A composite field whose type is already being expanded above it is not expanded again. */
-class GQLQueryPrinter(val field: GraphQLFieldDefinition, val operationType: GQLSchema.OperationType, val maxDepth: Int = 4, val padSize: Int = 4) {
+class GQLQueryPrinter(val field: GraphQLFieldDefinition, val operationType: GQLSchema.OperationType, val maxDepth: Int = 4, val padSize: Int = 4, val includeComments: Boolean = true) {
     companion object {
         private val BUILTIN_SCALARS = setOf("Int", "Float", "String", "Boolean", "ID")
     }
@@ -173,6 +173,7 @@ class GQLQueryPrinter(val field: GraphQLFieldDefinition, val operationType: GQLS
     }
 
     private fun printFieldComment(type: GraphQLFieldDefinition): List<String> {
+        if (!includeComments) return emptyList()
         val description: MutableList<String>
         val innerType = Utils.unwrapType(type.type)
 
